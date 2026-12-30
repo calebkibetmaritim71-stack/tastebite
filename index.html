@@ -1,0 +1,228 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>TastyBite</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#222}
+button{cursor:pointer;font-family:inherit}.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:#fff7e8}
+.card{width:min(100%,420px);text-align:center;padding:34px 24px;border-radius:28px;background:#fff;box-shadow:0 15px 40px #f59e0b33}
+.card h1{font-size:40px;margin:8px}.orange{color:#ff7a00}
+input,select,textarea{width:100%;padding:14px;border:1px solid #eee;background:#fafafa;border-radius:14px;margin:7px 0;font:inherit;color:inherit}
+.btn{width:100%;border:0;background:linear-gradient(90deg,#ff7a00,#ffb300);color:#fff;padding:15px;border-radius:15px;font-weight:bold;font-size:16px;margin:6px 0}
+.btn.green{background:#25d366}.btn.light{background:#fff3df;color:#222}
+main{max-width:760px;margin:auto;padding:22px 18px 105px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:#ffe4c7;display:inline-grid;place-items:center;font-size:24px}
+h1.big{font-size:31px;line-height:1.15;margin:14px 0}
+.search{display:flex;gap:9px}.search input{margin:0}
+.search button{border:0;background:#ff7a00;color:#fff;width:54px;border-radius:14px;font-size:20px}
+.banner{margin:20px 0;border-radius:22px;padding:24px;color:#fff;min-height:210px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#111d,#1115),url(https://images.unsplash.com/photo-1547592180-85f173990554?w=1200) center/cover}
+.banner h2{margin:8px 0;font-size:28px}.banner button{align-self:flex-start;border:0;background:#ffc400;padding:12px 18px;border-radius:12px;font-weight:bold}
+#bannerDots{position:absolute;bottom:14px;right:18px;display:flex;gap:6px}
+#bannerDots i{width:8px;height:8px;border-radius:50%;background:#fff8;display:block}
+#bannerDots i.active{background:#ffc400;width:22px;border-radius:20px}
+.cats{display:flex;gap:14px;overflow:auto;padding:8px 0}
+.cat{border:0;background:none;text-align:center;font-weight:bold;color:inherit}
+.cat i{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#fff3df;font-style:normal;font-size:26px;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.row span{color:#ff7a00;font-weight:bold;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.recipe{background:#fff;border-radius:19px;overflow:hidden;box-shadow:0 6px 20px #0001;position:relative}
+.recipe img{width:100%;height:145px;object-fit:cover}.recipe div{padding:12px}
+.recipe h3{font-size:15px;margin:0 0 7px}
+.time{position:absolute;top:10px;left:10px;background:#fffc;color:#222;padding:5px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.heart{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#ff7a00;font-size:20px}
+.open{border:0;background:none;color:#ff7a00;font-weight:bold;padding:0}
+.meta{color:#888;font-size:13px}.page{display:none}.page.active{display:block}
+.panel{background:#fff;border:1px solid #f1e7da;border-radius:18px;padding:18px;margin:14px 0}
+.item{display:flex;gap:10px;align-items:center;border:1px solid #f1e7da;border-radius:14px;padding:14px;margin:9px 0}
+.item span{flex:1}.del{border:0;background:#fff0f0;color:#c44;border-radius:9px;padding:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px;z-index:9}
+nav button{border:0;background:none;color:#999;font-weight:bold;font-size:11px}
+nav button.active{color:#ff7a00}
+nav .plus{background:#ffc400;color:#fff;width:52px;height:52px;border-radius:50%;font-size:28px;margin-top:-24px}
+#modal{position:fixed;inset:0;background:#fff;z-index:20;display:none;overflow:auto}
+#modal.open{display:block}.detail{max-width:760px;margin:auto;padding-bottom:110px;position:relative}
+.detail img.hero{width:100%;height:300px;object-fit:cover}.body{padding:22px}
+.back{position:absolute;top:18px;left:18px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;font-size:22px;z-index:2}
+.stats{display:flex;gap:10px}.stats div{flex:1;background:#fff8ec;border-radius:14px;padding:13px;text-align:center}
+.ingrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3f3f3}
+.ingrow i{width:42px;height:42px;border-radius:12px;background:#fff3df;display:grid;place-items:center;font-style:normal}
+.ingrow b{flex:1}.step{display:flex;gap:13px;margin:18px 0;line-height:1.5}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:#ffb300;color:#fff;display:grid;place-items:center;font-weight:bold}
+.startbar{position:fixed;bottom:0;left:0;right:0;padding:14px;background:#fff}
+.startbar button{max-width:720px;margin:auto;display:block}
+.chat{background:#eef6ff;border-radius:18px;padding:18px;line-height:1.5}
+.servings{display:flex;align-items:center;justify-content:space-between;background:#fff8ec;border-radius:16px;padding:12px 16px;margin:16px 0}
+.servings button{width:42px;height:42px;border:0;border-radius:50%;background:#ff7a00;color:#fff;font-size:22px;font-weight:bold}
+.timerBox{text-align:center;background:#222;color:#fff;border-radius:20px;padding:22px;margin:18px 0}
+.timerBox b{font-size:44px}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 17px;border-radius:12px;display:none;z-index:30}
+body.dark{background:#0b0b0f;color:#f5efe4;font-family:Georgia,Arial}
+body.dark h1,body.dark h2,body.dark h3{color:#fff}body.dark .meta{color:#aaa}
+body.dark input,body.dark select,body.dark textarea{background:#ffffff0d;color:#fff;border-color:#ffffff22}
+body.dark .recipe,body.dark .panel,body.dark .item{background:linear-gradient(170deg,#1b1b22,#111116);border:1px solid #d4af3733}
+body.dark .cat{color:#ddd}body.dark .cat i{background:#ffffff10;border:1px solid #d4af3744}
+body.dark .open,body.dark .row span{color:#e8c766}
+body.dark .orange{background:linear-gradient(90deg,#bf953f,#fcf6ba,#b38728);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.dark .btn{background:linear-gradient(90deg,#bf953f,#e8c766,#b38728);color:#171106}
+body.dark .btn.light{background:#ffffff12;color:#f5efe4;border:1px solid #d4af3744}
+body.dark .btn.green{background:#128c4a;color:#fff}
+body.dark nav{background:#121218f0;border-top:1px solid #d4af3744}
+body.dark nav button{color:#888}body.dark nav button.active{color:#e8c766}
+body.dark nav .plus{background:linear-gradient(145deg,#f0d98a,#b38728);color:#171106}
+body.dark #modal{background:#0b0b0f}
+body.dark .stats div,body.dark .servings{background:#ffffff0d;border:1px solid #d4af3733}
+body.dark .ingrow{border-bottom:1px solid #ffffff12}body.dark .ingrow i{background:#d4af371c}
+body.dark .step{color:#e8e2d4}body.dark .chat{background:#151a26;border:1px solid #d4af3733}
+body.dark .startbar{background:#0b0b0fe8}
+body.dark #login{background:radial-gradient(circle at top,#3a2a12,#0b0b0f 55%)}
+body.dark .card{background:#ffffff10;border:1px solid #d4af3755;color:#fff}
+body.dark .banner{border:1px solid #d4af3755}
+body.dark .banner button{background:linear-gradient(90deg,#bf953f,#f0d98a);color:#171106}
+</style></head><body>
+<section id="login"><div class="card"><div style="font-size:48px">👨🏾‍🍳</div>
+<h1>Tasty<span class="orange">Bite</span></h1><p>What would you like to cook today?</p>
+<form onsubmit="event.preventDefault();enter(document.getElementById('name').value)">
+<input id="name" value="Caleb kibet" required>
+<button class="btn" type="submit">Start Cooking →</button></form></div></section>
+<div id="app" class="hidden"><main>
+<section class="page active" id="page-home">
+<div class="top"><div><div class="meta" id="greet"></div><b id="who" style="font-size:20px"></b></div>
+<div><button onclick="go('settings')" style="border:0;background:none;font-size:22px">⚙️</button>
+<span class="avatar">👨🏾</span></div></div>
+<h1 class="big">What would you like to<br><span class="orange">cook</span> today? 👨🏾‍🍳</h1>
+<form class="search" id="searchForm"><input id="q" placeholder="Search recipes, ingredients..."><button>⌕</button></form>
+<button class="btn light" onclick="go('ai');voiceSearch()">🎤 Say what you want to cook</button>
+<div class="banner" id="foodBanner"><span>🔥 Today's Special</span>
+<h2 id="bannerTitle">Loading delicious food...</h2><p id="bannerText">Fresh recipes for you 👨🏾‍🍳</p>
+<button id="bannerBtn" onclick="go('ai')">Try AI Chef &gt;</button><div id="bannerDots"></div></div>
+<div class="cats" id="cats"></div>
+<div class="row"><h2>🇰🇪 Kenyan Foods</h2><span>See All</span></div><div class="grid" id="kenyan"></div>
+<div class="row"><h2 id="gridTitle">Popular Recipes</h2><span>See All</span></div><div class="grid" id="grid">Loading...</div>
+<div class="row"><h2>African Dishes</h2><span>See All</span></div><div class="grid" id="african">Loading...</div>
+<div class="row"><h2>All Foods 🍽️</h2><span id="allCount">Loading...</span></div>
+<div class="grid" id="allFoods">Loading all foods...</div>
+<button class="btn" id="moreBtn" onclick="showMore()">Show More Foods ↓</button></section>
+<section class="page" id="page-ai"><h1>✨ AI Chef</h1><p class="meta">Your personal cooking assistant</p>
+<div class="chat">🤖 Hi <b id="aiName"></b>! 👋<br>What do you have in your kitchen?</div>
+<form class="panel" id="aiForm"><input id="aiIng" placeholder="chicken, rice, tomato...">
+<button class="btn">Use What I Have</button>
+<button class="btn light" type="button" onclick="voiceSearch()">🎤 Voice Search</button></form>
+<h2>💰 Budget Mode</h2><div class="panel">
+<button class="btn light" onclick="budgetMode(150)">Under KSh 150</button>
+<button class="btn light" onclick="budgetMode(300)">Under KSh 300</button>
+<button class="btn light" onclick="budgetMode(500)">Under KSh 500</button>
+<p class="meta" id="budgetText"></p></div>
+<h2>😋 Mood Mode</h2><div class="cats">
+<button class="cat" onclick="moodMode('fast')"><i>⚡</i>Fast</button>
+<button class="cat" onclick="moodMode('party')"><i>🎉</i>Party</button>
+<button class="cat" onclick="moodMode('healthy')"><i>💪</i>Healthy</button>
+<button class="cat" onclick="moodMode('soup')"><i>🌧️</i>Soup</button>
+<button class="cat" onclick="moodMode('sweet')"><i>🧁</i>Sweet</button></div>
+<h2>♻️ Leftovers Mode</h2>
+<form class="panel" id="leftForm"><input id="leftIng" placeholder="leftover ugali, eggs...">
+<button class="btn">Turn Leftovers Into Food</button></form>
+<button class="btn" onclick="randomRecipe()">🎲 Random Recipe</button>
+<div class="row"><h2>AI Suggestions</h2><span id="aiTitle">See All</span></div>
+<div class="grid" id="aiGrid"></div></section>
+
+<section class="page" id="page-favs"><h1>♡ Saved</h1><div class="grid" id="favGrid"></div></section>
+<section class="page" id="page-plan"><h1>▦ Meal Planner</h1>
+<form class="panel" id="planForm"><input id="planName" placeholder="Recipe name" required>
+<input id="planDate" type="date" required>
+<select id="planType"><option>Breakfast</option><option>Lunch</option><option selected>Dinner</option></select>
+<button class="btn">Add to Plan +</button></form><div id="planList"></div>
+<h2>☷ Shopping List</h2>
+<form class="panel" id="shopForm"><input id="shopItem" placeholder="Add item" required>
+<button class="btn">Add Item +</button></form><div id="shopList"></div></section>
+<section class="page" id="page-mine"><h1>✎ My Recipes</h1>
+<form class="panel" id="customForm"><input id="cTitle" placeholder="Beans and Plantain" required>
+<textarea id="cIng" placeholder="Onion - 2 bulbs"></textarea>
+<textarea id="cSteps" placeholder="One step per line"></textarea>
+<button class="btn">Save Recipe +</button></form><div id="customList"></div></section>
+
+<section class="page" id="page-settings"><h1>⚙️ Settings</h1>
+<p class="meta">Choose your TastyBite style</p>
+<div class="panel"><h3>🎨 Appearance</h3>
+<button class="btn light" onclick="setTheme('light')">☀️ Light Mode<br><small>Original Orange 🍊</small></button>
+<button class="btn" onclick="setTheme('dark')">🌙 Dark Mode<br><small>Luxurious Black + Gold ✦</small></button>
+<p class="meta" id="themeText"></p></div>
+<div class="panel"><h3>👨🏾‍🍳 Account</h3><p id="settingsName"></p>
+<button class="btn light" onclick="logout()">Log Out</button></div>
+<button class="btn" onclick="go('home')">← Back Home</button></section>
+</main>
+<nav><button class="active" data-p="home">⌂<br>Home</button>
+<button data-p="ai">✨<br>AI Chef</button><button class="plus" data-p="mine">+</button>
+<button data-p="favs">♡<br>Saved</button><button data-p="plan">▦<br>Planner</button></nav></div>
+
+<div id="modal"><div class="detail">
+<button class="back" onclick="closeModal()">‹</button><div id="detail"></div></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),API="https://www.themealdb.com/api/json/v1/1/";
+let favs=JSON.parse(localStorage.tb_favs||"[]"),plans=JSON.parse(localStorage.tb_plans||"[]"),
+shop=JSON.parse(localStorage.tb_shop||"[]"),mine=JSON.parse(localStorage.tb_mine||"[]"),
+current=null,currentIng=[],steps=[],stepI=0,servings=2,allMeals=[],shown=0,
+bannerMeals=[],bannerI=0,bannerTimer=null,timerInt=null;
+const KENYAN=[
+{id:"k1",name:"Ugali & Sukuma Wiki",time:20,img:"https://images.unsplash.com/photo-1547592180-85f173990554?w=800",ing:[["Maize flour","2 cups"],["Water","3 cups"],["Sukuma wiki","1 bunch"],["Onion","1"],["Tomato","2"],["Cooking oil","2 tbsp"],["Salt","1 tsp"]],steps:["Boil water in a sufuria with salt.","Add maize flour slowly while stirring with mwiko.","Keep stirring and pressing until firm, cook 5 minutes.","Fry onion in oil, add tomato until soft.","Add chopped sukuma wiki, salt, cook 3 minutes.","Serve hot ugali with sukuma wiki."]},
+{id:"k2",name:"Beef Pilau",time:45,img:"https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800",ing:[["Rice","2 cups"],["Beef","500 g"],["Onion","2"],["Pilau masala","2 tbsp"],["Garlic","4 cloves"],["Ginger","1 tbsp"],["Potato","2"],["Water","4 cups"]],steps:["Fry onions until dark brown.","Add beef, garlic, ginger and pilau masala.","Cook beef until tender.","Add potatoes and water, boil.","Add washed rice, cover on low heat 20 minutes.","Fluff and serve with kachumbari."]},
+{id:"k3",name:"Chapati",time:40,img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800",ing:[["Wheat flour","3 cups"],["Warm water","1 cup"],["Cooking oil","4 tbsp"],["Salt","1 tsp"],["Sugar","1 tsp"]],steps:["Mix flour, salt, sugar, oil and warm water.","Knead 10 minutes until soft, rest 20 minutes.","Roll, brush oil, coil into balls, rest 10 minutes.","Roll each ball flat.","Cook on hot pan with oil both sides until golden."]},
+{id:"k4",name:"Githeri",time:60,img:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",ing:[["Dry maize","2 cups"],["Beans","2 cups"],["Onion","1"],["Tomato","3"],["Potato","2"],["Cooking oil","2 tbsp"],["Salt","1 tsp"]],steps:["Soak maize and beans overnight.","Boil until soft, about 1 hour.","Fry onion and tomato in oil.","Add githeri and potatoes with little water.","Simmer 15 minutes and serve."]},
+{id:"k5",name:"Nyama Choma",time:50,img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",ing:[["Goat meat","1 kg"],["Salt","2 tsp"],["Lemon","1"],["Chilli","1"]],steps:["Cut meat into pieces, add salt and lemon.","Light charcoal until hot, no flames.","Roast meat slowly, turning often.","Cook until tender and browned.","Chop and serve with ugali and kachumbari."]},
+{id:"k6",name:"Mandazi",time:30,img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800",ing:[["Wheat flour","3 cups"],["Sugar","0.5 cup"],["Baking powder","2 tsp"],["Coconut milk","1 cup"],["Egg","1"],["Cardamom","1 tsp"]],steps:["Mix dry ingredients.","Add egg and coconut milk, knead soft dough.","Rest 30 minutes, roll and cut triangles.","Deep fry in hot oil until golden brown.","Drain and serve with chai."]},
+{id:"k7",name:"Matoke",time:40,img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800",ing:[["Green bananas","8"],["Onion","1"],["Tomato","2"],["Beef","300 g"],["Cooking oil","2 tbsp"],["Salt","1 tsp"]],steps:["Peel bananas, keep in salted water.","Fry onion, tomato and beef.","Add bananas and water to cover.","Cover and simmer 25 minutes until soft.","Mash lightly and serve."]},
+{id:"k8",name:"Chicken Stew & Rice",time:45,img:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800",ing:[["Chicken","1 kg"],["Onion","2"],["Tomato","4"],["Dhania","1 bunch"],["Cooking oil","3 tbsp"],["Rice","2 cups"]],steps:["Fry chicken pieces until browned.","Add onion, cook until soft.","Add blended tomatoes, salt, simmer 25 minutes.","Add dhania.","Boil rice separately and serve together."]}];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{localStorage.tb_favs=JSON.stringify(favs);localStorage.tb_plans=JSON.stringify(plans);localStorage.tb_shop=JSON.stringify(shop);localStorage.tb_mine=JSON.stringify(mine)};
+async function get(p){const r=await fetch(API+p);if(!r.ok)throw Error("Check internet");return r.json()}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2300)}
+function go(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$("#page-"+p).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.p===p));scrollTo(0,0);if(p==="favs")renderFavs()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.p));
+function logout(){if(confirm("Log out?")){localStorage.removeItem("tb_user");location.reload()}}
+function setTheme(mode){document.body.classList.toggle("dark",mode==="dark");localStorage.tb_theme=mode;const t=$("#themeText");if(t)t.textContent=mode==="dark"?"🌙 Dark Luxurious is ON ✦":"☀️ Light Original is ON 🍊";toast(mode==="dark"?"Luxurious Dark ✦":"Original Light 🍊")}
+function enter(name){localStorage.tb_user=name;$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#who").textContent=name+" 👨🏾‍🍳";$("#aiName").textContent=name;$("#settingsName").textContent="Name: "+name;const h=new Date().getHours();$("#greet").textContent=h<12?"Good Morning,":h<17?"Good Afternoon,":"Good Evening,";document.body.classList.toggle("dark",localStorage.tb_theme==="dark");renderKenyan();loadBanner();loadCat("Chicken","Popular");loadAfrican();loadAI("chicken");loadAllFoods();renderPlans();renderShop();renderMine()}
+const cats=[["Kenyan","Chicken","🇰🇪"],["All","Chicken","⊞"],["Breakfast","Breakfast","☀️"],["Lunch","Beef","🍽️"],["Dinner","Seafood","🌙"],["Dessert","Dessert","🧁"],["Vegetarian","Vegetarian","🥗"]];
+$("#cats").innerHTML=cats.map(c=>`<button class="cat" onclick="loadCat('${c[1]}','${c[0]}')"><i>${c[2]}</i>${c[0]}</button>`).join("");
+function card(m,i=0){const id=String(m.idMeal);return `<article class="recipe"><img loading="lazy" src="${esc(m.strMealThumb)}"><span class="time">◷ ${20+(i%4)*5} min</span><button class="heart" onclick="toggleFav('${id}')">${favs.includes(id)?"♥":"♡"}</button><div><h3>${esc(m.strMeal)}</h3><div class="meta">★ 4.${5+(i%5)} · Easy</div><button class="open" onclick="openRecipe('${id}')">View recipe →</button></div></article>`}
+function renderKenyan(){$("#kenyan").innerHTML=KENYAN.map(m=>`<article class="recipe"><img loading="lazy" src="${m.img}"><span class="time">◷ ${m.time} min</span><button class="heart" onclick="toggleFav('${m.id}')">${favs.includes(m.id)?"♥":"♡"}</button><div><h3>${esc(m.name)}</h3><div class="meta">★ 4.9 · Kenyan 🇰🇪</div><button class="open" onclick="openKenyan('${m.id}')">View recipe →</button></div></article>`).join("")}
+async function loadBanner(){try{const a=await get("search.php?s=jollof"),b=await get("filter.php?c=Chicken");bannerMeals=[...(a.meals||[]),...(b.meals||[])].slice(0,6)}catch(e){}if(!bannerMeals.length)return;$("#bannerDots").innerHTML=bannerMeals.map((_,i)=>`<i class="${i===0?"active":""}"></i>`).join("");showBanner(0);clearInterval(bannerTimer);bannerTimer=setInterval(()=>showBanner((bannerI+1)%bannerMeals.length),3500)}
+function showBanner(i){bannerI=i;const m=bannerMeals[i];$("#foodBanner").style.background=`linear-gradient(90deg,#111d,#1115),url(${m.strMealThumb}) center/cover`;$("#bannerTitle").textContent=m.strMeal;$("#bannerText").textContent="Tap View Recipe, cook it today 👨🏾‍🍳";const btn=$("#bannerBtn");btn.textContent="View Recipe >";btn.onclick=()=>openRecipe(m.idMeal);document.querySelectorAll("#bannerDots i").forEach((d,x)=>d.classList.toggle("active",x===i))}
+async function loadCat(c,label){$("#gridTitle").textContent=label+" Recipes";$("#grid").textContent="Loading...";try{$("#grid").innerHTML=(await get("filter.php?c="+c)).meals.slice(0,8).map(card).join("")}catch(e){$("#grid").textContent=e.message}}
+async function loadAfrican(){let out=[];for(const q of ["jollof","plantain","stew","rice","bean"]){try{const d=await get("search.php?s="+q);if(d.meals)out.push(...d.meals)}catch(e){}}const seen=new Set();out=out.filter(m=>!seen.has(m.idMeal)&&seen.add(m.idMeal));$("#african").innerHTML=out.slice(0,6).map(card).join("")||"No results"}
+async function loadAllFoods(){let found=[];for(const letter of "abcdefghijklmnopqrstuvwxyz"){try{const d=await get("search.php?f="+letter);if(d.meals)found.push(...d.meals);$("#allCount").textContent=found.length+" foods"}catch(e){}}const seen=new Set();allMeals=found.filter(m=>m.strMealThumb&&!seen.has(m.idMeal)&&seen.add(m.idMeal));$("#allCount").textContent=allMeals.length+" foods";shown=0;$("#allFoods").innerHTML="";$("#moreBtn").disabled=false;showMore()}
+function showMore(){const next=allMeals.slice(shown,shown+20);$("#allFoods").innerHTML+=next.map((m,i)=>card(m,shown+i)).join("");shown+=next.length;$("#moreBtn").textContent=shown>=allMeals.length?"All foods shown ✅":"Show More Foods ↓ ("+shown+"/"+allMeals.length+")";if(shown>=allMeals.length)$("#moreBtn").disabled=true}
+$("#searchForm").onsubmit=async e=>{e.preventDefault();$("#gridTitle").textContent="Results: "+$("#q").value;$("#grid").textContent="Searching...";try{const d=await get("search.php?s="+encodeURIComponent($("#q").value));$("#grid").innerHTML=d.meals?d.meals.map(card).join(""):"No recipe found"}catch(err){$("#grid").textContent=err.message}};
+async function loadAI(ing){try{const d=await get("filter.php?i="+encodeURIComponent(ing));$("#aiGrid").innerHTML=d.meals?d.meals.slice(0,6).map(card).join(""):"Try chicken, rice, egg, tomato"}catch(e){toast(e.message)}}
+$("#aiForm").onsubmit=e=>{e.preventDefault();loadAI($("#aiIng").value.split(",")[0].trim())};
+async function randomRecipe(){const d=await get("random.php");openRecipe(d.meals[0].idMeal)}
+function voiceSearch(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Voice not supported, type instead");return}const r=new SR();r.lang="en-KE";toast("🎤 Listening... say chicken");r.onresult=e=>{const text=e.results[0][0].transcript;$("#aiIng").value=text;toast("You said: "+text);loadAI(text.split(" ")[0])};r.onerror=()=>toast("Did not hear, try again");r.start()}
+function budgetMode(amount){const kenya=amount<=150?KENYAN.filter(k=>["k1","k4","k6"].includes(k.id)):amount<=300?KENYAN.filter(k=>["k1","k2","k3","k4","k8"].includes(k.id)):KENYAN;$("#aiTitle").textContent="Under KSh "+amount;$("#aiGrid").innerHTML=kenya.map(k=>`<article class="recipe"><img src="${k.img}"><span class="time">KSh ${amount<=150?120:amount<=300?250:450}</span><div><h3>${esc(k.name)}</h3><div class="meta">🇰🇪 Kenyan · Cheap</div><button class="open" onclick="openKenyan('${k.id}')">View recipe →</button></div></article>`).join("");$("#budgetText").textContent="✅ "+kenya.length+" Kenyan meals under KSh "+amount;$("#aiGrid").scrollIntoView()}
+async function moodMode(mood){$("#aiTitle").textContent=mood.toUpperCase()+" mode";if(mood==="healthy"){const d=await get("filter.php?c=Vegetarian");$("#aiGrid").innerHTML=d.meals.slice(0,6).map(card).join("");return}if(mood==="sweet"){const d=await get("filter.php?c=Dessert");$("#aiGrid").innerHTML=d.meals.slice(0,6).map(card).join("");return}if(mood==="soup"){const d=await get("search.php?s=soup");$("#aiGrid").innerHTML=d.meals?d.meals.slice(0,6).map(card).join(""):"No soup";return}loadAI(mood==="fast"?"egg":"chicken")}
+$("#leftForm").onsubmit=e=>{e.preventDefault();const text=$("#leftIng").value.toLowerCase();$("#aiTitle").textContent="Leftover ideas";if(text.includes("ugali")){$("#aiGrid").innerHTML=`<div class="panel"><h3>🍳 Ugali Fry</h3><p>Crumble leftover ugali, fry with onion, tomato, egg and sukuma. 10 min!</p></div>`;return}if(text.includes("rice")){$("#aiGrid").innerHTML=`<div class="panel"><h3>🍚 Fried Rice</h3><p>Fry leftover rice with egg, onion, carrots, soy sauce. 10 min!</p></div>`;return}if(text.includes("chapati")){$("#aiGrid").innerHTML=`<div class="panel"><h3>🌯 Chapati Wrap</h3><p>Warm chapati, fill with eggs or beans, roll and eat.</p></div>`;return}loadAI(text.replace("leftover","").trim().split(",")[0].trim())};
+function toggleFav(id){if(favs.includes(id))favs=favs.filter(x=>x!==id);else{favs.push(id);toast("Saved ♥")}save();renderKenyan();loadCat("Chicken","Popular")}
+async function renderFavs(){if(!favs.length){$("#favGrid").innerHTML="Tap ♡ on a recipe";return}let html="";for(const id of favs){const k=KENYAN.find(x=>x.id===id);if(k)html+=`<article class="recipe"><img src="${k.img}"><div><h3>${esc(k.name)}</h3><button class="open" onclick="openKenyan('${k.id}')">View recipe →</button></div></article>`;else{try{const m=(await get("lookup.php?i="+id)).meals?.[0];if(m)html+=card(m)}catch(e){}}}$("#favGrid").innerHTML=html}
+function scaleMeasure(text){return String(text).replace(/(\d+\/\d+|\d*\.?\d+)/,n=>{let v=n.includes("/")?n.split("/")[0]/n.split("/")[1]:parseFloat(n);let out=v*servings/2;return Number.isInteger(out)?out:out.toFixed(1)})}
+function renderIng(){$("#ingList").innerHTML=currentIng.map(x=>`<div class="ingrow"><i>🧂</i><b>${esc(x[0])}</b><span>${esc(scaleMeasure(x[1]))}</span></div>`).join("");$("#servCount").textContent=servings+" servings"}
+function changeServings(d){servings=Math.max(1,Math.min(20,servings+d));renderIng()}
+function showDetail(title,img,meta){servings=2;$("#detail").innerHTML=`<img class="hero" src="${esc(img)}"><div class="body"><h1>${esc(title)}</h1><p class="meta">${esc(meta)}</p><div class="stats"><div>★<br><b>4.9</b></div><div>🍽️<br><b>2 servings</b></div><div>🔥<br><b>520 kcal</b></div><div>◷<br><b>30 min</b></div></div><div class="servings"><button onclick="changeServings(-1)">−</button><b id="servCount">2 servings</b><button onclick="changeServings(1)">+</button></div><button class="btn light" onclick="addIngToShop()">🛒 Add Ingredients to Shopping List</button><button class="btn green" onclick="shareWhatsApp()">💬 Share on WhatsApp</button><div class="row"><h2>Ingredients</h2><span>See All</span></div><div id="ingList"></div><div class="row"><h2>Steps</h2><span>1 / ${steps.length}</span></div>${steps.map((s,i)=>`<div class="step"><span class="num">${i+1}</span><span>${esc(s)}</span></div>`).join("")}</div><div class="startbar"><button class="btn" onclick="stepI=0;showStep()">▶ Start Cooking</button></div>`;renderIng();$("#modal").classList.add("open");$("#modal").scrollTop=0}
+function addIngToShop(){currentIng.forEach(x=>shop.unshift({item:scaleMeasure(x[1])+" "+x[0],done:false}));save();renderShop();toast("Added to shopping list 🛒")}
+function shareWhatsApp(){const text="🍽️ *"+current.name+"* - TastyBite\n\nIngredients:\n"+currentIng.map(x=>"• "+scaleMeasure(x[1])+" "+x[0]).join("\n")+"\n\nSteps:\n"+steps.map((s,i)=>(i+1)+". "+s).join("\n");window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")}
+async function openRecipe(id){const m=(await get("lookup.php?i="+id)).meals[0];current={name:m.strMeal,img:m.strMealThumb};currentIng=[];for(let i=1;i<=20;i++){const a=m["strIngredient"+i],b=m["strMeasure"+i];if(a)currentIng.push([a,b||""])}steps=m.strInstructions.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.length>3);if(steps.length<2)steps=m.strInstructions.split(". ").filter(Boolean);showDetail(m.strMeal,m.strMealThumb,m.strCategory+" · "+m.strArea)}
+function openKenyan(id){const m=KENYAN.find(x=>x.id===id);current={name:m.name,img:m.img};currentIng=m.ing;steps=m.steps;showDetail(m.name,m.img,"Kenyan 🇰🇪 · "+m.time+" min")}
+function showStep(){$("#detail").innerHTML=`<img class="hero" src="${esc(current.img)}"><div class="body"><div class="row"><h1>Steps</h1><span>${stepI+1} / ${steps.length}</span></div><div class="step"><span class="num">${stepI+1}</span><span style="font-size:19px">${esc(steps[stepI])}</span></div><button class="btn light" onclick="readStep()">🔊 Read This Step Aloud</button><button class="btn light" onclick="speechSynthesis.cancel()">🔇 Stop Voice</button><div class="timerBox"><div>⏱️ Cooking Timer</div><b id="timerText">00:00</b><br><button class="btn light" onclick="startTimer(5)">5 min</button><button class="btn light" onclick="startTimer(10)">10 min</button><button class="btn light" onclick="startTimer(20)">20 min</button><button class="btn" onclick="stopTimer()">Stop Timer</button></div><button class="btn" onclick="nextStep()">${stepI===steps.length-1?"Finish 🎉":"Next Step →"}</button>${stepI?'<button class="btn light" onclick="stepI--;showStep()">← Previous</button>':""}</div>`;$("#modal").scrollTop=0}
+function readStep(){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Step "+(stepI+1)+". "+steps[stepI]);u.lang="en-KE";u.rate=0.95;speechSynthesis.speak(u)}
+function startTimer(min){stopTimer();let sec=min*60;const draw=()=>{$("#timerText").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")};draw();toast("Timer started ⏱️");timerInt=setInterval(()=>{sec--;draw();if(sec<=0){stopTimer();$("#timerText").textContent="DONE! 🔔";if(navigator.vibrate)navigator.vibrate([300,200,300,200,500]);alert("⏱️ Time is up, Chef!")}},1000)}
+function stopTimer(){clearInterval(timerInt)}
+function nextStep(){stopTimer();speechSynthesis.cancel();if(stepI<steps.length-1){stepI++;showStep()}else{toast("Well done Chef! 🎉");closeModal()}}
+function closeModal(){stopTimer();speechSynthesis.cancel();$("#modal").classList.remove("open")}
+function renderPlans(){$("#planList").innerHTML=plans.map((p,i)=>`<div class="item"><span><b>${esc(p.name)}</b><br>${esc(p.type)} · ${esc(p.date)}</span><button class="del" onclick="plans.splice(${i},1);save();renderPlans()">Remove</button></div>`).join("")||"No meals planned"}
+$("#planDate").value=new Date().toISOString().slice(0,10);
+$("#planForm").onsubmit=e=>{e.preventDefault();plans.push({name:$("#planName").value,date:$("#planDate").value,type:$("#planType").value});save();renderPlans();toast("Planned")};
+function renderShop(){$("#shopList").innerHTML=shop.map((x,i)=>`<div class="item"><input type="checkbox" style="width:auto" ${x.done?"checked":""} onchange="shop[${i}].done=this.checked;save();renderShop()"><span style="${x.done?"text-decoration:line-through":""}">${esc(x.item)}</span><button class="del" onclick="shop.splice(${i},1);save();renderShop()">×</button></div>`).join("")||"List empty"}
+$("#shopForm").onsubmit=e=>{e.preventDefault();shop.unshift({item:$("#shopItem").value,done:false});save();renderShop();e.target.reset()};
+function renderMine(){(){$("#customList").innerHTML=mine.map((r,i)=>`<div class="panel"><h3>🍲 ${esc(r.title)}</h3><p style="white-space:pre-line">${esc(r.ing)}</p><p style="white-space:pre-line">${esc(r.steps)}</p><button class="del" onclick="mine.splice(${i},1);save();renderMine()">Delete</button></div>`).join("")||"Your recipes appear here"}
+$("#customForm").onsubmit=e=>{e.preventDefault();mine.unshift({title:$("#cTitle").value,ing:$("#cIng").value,steps:$("#cSteps").value});save();renderMine();e.target.reset();toast("Saved")};
+document.body.classList.toggle("dark",localStorage.tb_theme==="dark");
+if(localStorage.tb_user)enter(localStorage.tb_user);
+</script></body></html>
